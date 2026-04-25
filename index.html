@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>白丽娟 | AI产品经理个人主页</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        :root { --acid-green: #ccff00; --cyber-silver: #e2e8f0; --dark-bg: #0b0f1a; }
+        body { background-color: var(--dark-bg); color: var(--cyber-silver); font-family: 'Inter', sans-serif; }
+        .glass-card { background: rgba(255, 255, 255, 0.02); backdrop-filter: blur(15px); border: 1px solid rgba(204, 255, 0, 0.15); border-radius: 16px; }
+        .text-green { color: var(--acid-green); }
+        .bg-green { background-color: var(--acid-green); }
+        
+        /* 动态背景 */
+        .bg-grid {
+            background-image: linear-gradient(rgba(204, 255, 0, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(204, 255, 0, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            position: fixed; width: 100%; height: 100%; z-index: -1; top: 0; left: 0;
+        }
+
+        /* 时间线样式 */
+        .timeline-container { border-left: 1px dashed var(--acid-green); padding-left: 24px; }
+        .timeline-item::before {
+            content: ''; position: absolute; left: -30px; top: 8px;
+            width: 10px; height: 10px; background: var(--acid-green);
+            border-radius: 2px; box-shadow: 0 0 15px var(--acid-green);
+        }
+
+        /* 强制覆盖 Dify 样式以匹配你的绿银风格 */
+        #dify-chatbot-bubble-button { 
+            background-color: var(--acid-green) !important; 
+            box-shadow: 0 0 20px rgba(204, 255, 0, 0.6) !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen w-screen p-8 flex flex-col relative">
+    <div class="bg-grid"></div>
+
+    <header class="mb-8 flex justify-between items-start animate__animated animate__fadeInDown">
+        <div>
+            <h1 class="text-5xl font-black text-green tracking-tighter mb-2">白丽娟 [cite: 1, 40]</h1>
+            <p class="text-xs font-mono tracking-widest text-green/80 uppercase">AI 产品经理候选人 | 武汉大学硕士 [cite: 2, 41, 52]</p>
+        </div>
+        <div class="glass-card px-4 py-2 text-right font-mono text-[10px] space-y-1">
+            <p>TEL: 13016464743 [cite: 1, 46]</p>
+            <p>MAIL: 1255161405@qq.com [cite: 3, 45]</p>
+            <p class="text-green">绩效评级: S/S/A (25年跨级晋升) [cite: 70]</p>
+        </div>
+    </header>
+
+    <main class="flex-1 flex gap-8 overflow-hidden">
+        <section class="w-1/2 glass-card p-6 flex flex-col animate__animated animate__fadeInLeft">
+            <h2 class="text-lg font-bold mb-6 italic border-b border-green/20 pb-2">WORK_EXPERIENCE [cite: 53]</h2>
+            <div class="overflow-y-auto flex-1 pr-4">
+                <div class="timeline-container space-y-10 ml-4">
+                    <div class="timeline-item relative">
+                        <h3 class="font-bold text-xl text-green">四维图新 · 高级工艺工程师 [cite: 55, 56]</h3>
+                        <p class="text-[10px] opacity-50 mb-2">2022.07 - 至今 [cite: 54]</p>
+                        <ul class="text-[11px] space-y-2 opacity-80">
+                            <li>• 主导SD地图情报自动化挖掘，要素召回率93%，重点城市质量从70%提至98% [cite: 58, 59]。</li>
+                            <li>• 搭建自动化闭环，要素排重量级2000w+，年省人工成本约100w [cite: 61, 62, 67]。</li>
+                        </ul>
+                    </div>
+                    <div class="timeline-item relative">
+                        <h3 class="font-bold text-lg">字节跳动 · 增长产品实习 [cite: 17]</h3>
+                        <p class="text-[10px] opacity-50 mb-2">2021.07 - 2022.03 [cite: 71]</p>
+                        <p class="text-[11px] opacity-80">• 制定拉新策略，转化率提升15%，每天新增转化80余人 [cite: 22, 23]。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="w-1/2 flex flex-col gap-6">
+            <div class="glass-card p-6 flex-1 animate__animated animate__fadeInRight">
+                <h2 class="text-lg font-bold mb-4 italic">CORE_SKILLS [cite: 73]</h2>
+                <div class="grid grid-cols-2 gap-4 text-[11px] mb-8">
+                    <div class="p-3 bg-white/5 rounded">
+                        <p class="text-green mb-1">DATA & AI [cite: 4, 48]</p>
+                        SQL, Python, QGIS, CV基本原理 [cite: 4, 48, 49]
+                    </div>
+                    <div class="p-3 bg-white/5 rounded">
+                        <p class="text-green mb-1">TOOLS [cite: 4, 77]</p>
+                        Axure, XMind, Excel函数 [cite: 4, 77]
+                    </div>
+                </div>
+                <div class="p-4 border border-green/30 rounded bg-green/5">
+                    <p class="text-xs leading-relaxed text-green">
+                        具备4年数据产品及地图工艺经验，精通自动化提效与成本控制 [cite: 47]。
+                    </p>
+                </div>
+            </div>
+
+            <div class="glass-card p-6 flex items-center gap-4 animate__animated animate__fadeInUp">
+                <div class="w-10 h-10 rounded-full bg-green/20 flex items-center justify-center animate-pulse">
+                    <span class="text-green text-xl">⚡</span>
+                </div>
+                <div class="text-[11px]">
+                    <p class="font-bold text-green">右下角 AI 助手已就绪</p>
+                    <p class="opacity-60">如果未出现气泡，请尝试使用 Live Server 插件或上传至 GitHub Pages。</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        window.difyChatbotConfig = {
+            token: 'H6X5fMJbigcTLzwB',
+            baseUrl: 'https://udify.app'
+        }
+    </script>
+    <script
+        src="https://udify.app/embed.min.js"
+        id="H6X5fMJbigcTLzwB"
+        defer>
+    </script>
+    </body>
+</html>
