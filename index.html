@@ -3,111 +3,375 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>白丽娟 | AI产品经理个人主页</title>
+    <title>白丽娟 - AI产品经理 | 交互式简历</title>
+    
+    <!-- 引入 Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    
+    <!-- 引入 Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- 配置 Tailwind 主题 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        neon: '#10b981',    // 明绿
+                        silver: '#cbd5e1',  // 银色
+                        dark: '#020617'     // 深色背景
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    },
+                    animation: {
+                        'scan': 'scan 6s linear infinite',
+                        'pulse-glow': 'pulseGlow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 3s ease-in-out infinite',
+                        'typing': 'typing 2s steps(20, end) infinite',
+                    },
+                    keyframes: {
+                        scan: {
+                            '0%': { transform: 'translateY(-100%)' },
+                            '100%': { transform: 'translateY(100vh)' }
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: 1, boxShadow: '0 0 15px #10b981' },
+                            '50%': { opacity: 0.7, boxShadow: '0 0 5px #10b981' }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' }
+                        },
+                        typing: {
+                            from: { width: '0' },
+                            to: { width: '100%' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
     <style>
-        :root { --acid-green: #ccff00; --cyber-silver: #e2e8f0; --dark-bg: #0b0f1a; }
-        body { background-color: var(--dark-bg); color: var(--cyber-silver); font-family: 'Inter', sans-serif; }
-        .glass-card { background: rgba(255, 255, 255, 0.02); backdrop-filter: blur(15px); border: 1px solid rgba(204, 255, 0, 0.15); border-radius: 16px; }
-        .text-green { color: var(--acid-green); }
-        .bg-green { background-color: var(--acid-green); }
+        /* 隐藏原生滚动条，保持页面酷炫 */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.5); }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #10b981; }
+
+        /* 发光文字特效 */
+        .text-glow {
+            text-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+        }
+
+        /* -----------------------------------------------------
+           Dify Chatbot 样式覆盖 (匹配明绿主题，覆盖原始样式)
+           ----------------------------------------------------- */
+        #dify-chatbot-bubble-button {
+            background-color: #10b981 !important; /* 明绿色 */
+            box-shadow: 0 0 25px rgba(16, 185, 129, 0.6) !important;
+            transition: all 0.3s ease !important;
+            /* 将按钮位置微调，使其悬浮在右侧控制台区域内 */
+            right: 4rem !important;
+            bottom: 3rem !important;
+            width: 60px !important;
+            height: 60px !important;
+        }
         
-        /* 动态背景 */
-        .bg-grid {
-            background-image: linear-gradient(rgba(204, 255, 0, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(204, 255, 0, 0.05) 1px, transparent 1px);
-            background-size: 50px 50px;
-            position: fixed; width: 100%; height: 100%; z-index: -1; top: 0; left: 0;
+        #dify-chatbot-bubble-button:hover {
+            transform: scale(1.1) rotate(5deg) !important;
+            background-color: #059669 !important;
+            box-shadow: 0 0 35px rgba(16, 185, 129, 0.9) !important;
         }
 
-        /* 时间线样式 */
-        .timeline-container { border-left: 1px dashed var(--acid-green); padding-left: 24px; }
-        .timeline-item::before {
-            content: ''; position: absolute; left: -30px; top: 8px;
-            width: 10px; height: 10px; background: var(--acid-green);
-            border-radius: 2px; box-shadow: 0 0 15px var(--acid-green);
-        }
-
-        /* 强制覆盖 Dify 样式以匹配你的绿银风格 */
-        #dify-chatbot-bubble-button { 
-            background-color: var(--acid-green) !important; 
-            box-shadow: 0 0 20px rgba(204, 255, 0, 0.6) !important;
+        #dify-chatbot-bubble-window {
+            /* 保持你设定的宽高 */
+            width: 24rem !important; 
+            height: 40rem !important;
+            /* 注入酷炫的边框与阴影 */
+            border: 1px solid #10b981 !important;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.8), 0 0 20px rgba(16, 185, 129, 0.3) !important;
+            border-radius: 16px !important;
+            /* 弹窗位置对齐按钮 */
+            right: 4rem !important;
+            bottom: 8rem !important;
+            background-color: rgba(2, 6, 23, 0.95) !important;
+            backdrop-filter: blur(10px) !important;
         }
     </style>
 </head>
-<body class="min-h-screen w-screen p-8 flex flex-col relative">
-    <div class="bg-grid"></div>
+<body class="bg-dark text-slate-300 h-screen w-screen overflow-hidden relative selection:bg-neon selection:text-dark">
 
-    <header class="mb-8 flex justify-between items-start animate__animated animate__fadeInDown">
-        <div>
-            <h1 class="text-5xl font-black text-green tracking-tighter mb-2">白丽娟 [cite: 1, 40]</h1>
-            <p class="text-xs font-mono tracking-widest text-green/80 uppercase">AI 产品经理候选人 | 武汉大学硕士 [cite: 2, 41, 52]</p>
+    <!-- 全局背景特效 -->
+    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+        <!-- 放射状渐变背景 -->
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-slate-900 via-dark to-dark opacity-80"></div>
+        <!-- 扫描线 -->
+        <div class="absolute inset-0 bg-[linear-gradient(transparent_98%,rgba(16,185,129,0.1)_100%)] bg-[length:100%_4px] animate-scan opacity-40"></div>
+        <!-- 动态光晕 -->
+        <div class="absolute -top-40 -left-40 w-[40rem] h-[40rem] bg-neon/5 rounded-full blur-[100px]"></div>
+        <div class="absolute -bottom-40 -right-40 w-[40rem] h-[40rem] bg-silver/5 rounded-full blur-[100px]"></div>
+    </div>
+
+    <!-- 顶栏区域 -->
+    <header class="relative z-10 h-[10vh] border-b border-neon/20 bg-slate-900/60 backdrop-blur-md flex justify-between items-center px-8 shadow-[0_4px_30px_rgba(0,0,0,0.5)]">
+        <div class="flex items-center gap-5">
+            <div class="relative group cursor-pointer">
+                <div class="absolute -inset-1 bg-neon rounded-full blur opacity-60 group-hover:opacity-100 transition duration-500"></div>
+                <div class="relative h-14 w-14 rounded-full bg-slate-950 border-2 border-neon flex items-center justify-center">
+                    <span class="text-2xl font-bold text-white tracking-widest text-glow">白</span>
+                </div>
+            </div>
+            <div class="flex flex-col justify-center">
+                <h1 class="text-2xl font-bold text-white flex items-center gap-3 tracking-wide">
+                    白丽娟 
+                    <span class="text-xs font-mono px-2.5 py-1 rounded-sm bg-neon/10 text-neon border border-neon/30 flex items-center gap-1">
+                        <i data-lucide="cpu" class="w-3 h-3"></i> AI 产品经理
+                    </span>
+                </h1>
+                <p class="text-xs text-silver/60 font-mono mt-1 uppercase tracking-[0.2em] flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-neon animate-pulse"></span>
+                    System Online • Status: Seeking Opportunities
+                </p>
+            </div>
         </div>
-        <div class="glass-card px-4 py-2 text-right font-mono text-[10px] space-y-1">
-            <p>TEL: 13016464743 [cite: 1, 46]</p>
-            <p>MAIL: 1255161405@qq.com [cite: 3, 45]</p>
-            <p class="text-green">绩效评级: S/S/A (25年跨级晋升) [cite: 70]</p>
+        <div class="flex gap-8 text-sm font-mono text-silver">
+            <a href="#" class="flex items-center gap-2 hover:text-neon transition-colors"><i data-lucide="map-pin" class="w-4 h-4 text-neon"></i> 北京</a>
+            <a href="#" class="flex items-center gap-2 hover:text-neon transition-colors"><i data-lucide="calendar-check" class="w-4 h-4 text-neon"></i> 随时到岗</a>
+            <a href="#" class="flex items-center gap-2 hover:text-neon transition-colors"><i data-lucide="mail" class="w-4 h-4 text-neon"></i> 联系我</a>
         </div>
     </header>
 
-    <main class="flex-1 flex gap-8 overflow-hidden">
-        <section class="w-1/2 glass-card p-6 flex flex-col animate__animated animate__fadeInLeft">
-            <h2 class="text-lg font-bold mb-6 italic border-b border-green/20 pb-2">WORK_EXPERIENCE [cite: 53]</h2>
-            <div class="overflow-y-auto flex-1 pr-4">
-                <div class="timeline-container space-y-10 ml-4">
-                    <div class="timeline-item relative">
-                        <h3 class="font-bold text-xl text-green">四维图新 · 高级工艺工程师 [cite: 55, 56]</h3>
-                        <p class="text-[10px] opacity-50 mb-2">2022.07 - 至今 [cite: 54]</p>
-                        <ul class="text-[11px] space-y-2 opacity-80">
-                            <li>• 主导SD地图情报自动化挖掘，要素召回率93%，重点城市质量从70%提至98% [cite: 58, 59]。</li>
-                            <li>• 搭建自动化闭环，要素排重量级2000w+，年省人工成本约100w [cite: 61, 62, 67]。</li>
-                        </ul>
+    <!-- 主体内容三栏布局 -->
+    <main class="relative z-10 flex h-[90vh] p-6 gap-6 box-border max-w-[1920px] mx-auto">
+        
+        <!-- ================= 栏目一：工作与项目经历 (30%宽度) ================= -->
+        <section class="flex-[1.1] flex flex-col bg-slate-900/50 backdrop-blur-xl rounded-xl border border-slate-700/50 hover:border-neon/40 transition-all shadow-2xl overflow-hidden group">
+            <div class="p-4 border-b border-slate-800 bg-gradient-to-r from-slate-800/80 to-transparent flex items-center justify-between">
+                <h2 class="text-lg font-bold text-silver flex items-center gap-2">
+                    <i data-lucide="briefcase" class="w-5 h-5 text-neon"></i> 工作经历
+                </h2>
+                <div class="text-[10px] font-mono text-neon border border-neon/30 px-2 py-0.5 rounded bg-neon/10">EXPERIENCE</div>
+            </div>
+            
+            <div class="p-5 overflow-y-auto flex-1 space-y-6 scrollbar-hide">
+                <!-- 经历 1 -->
+                <div class="relative pl-6 group/item">
+                    <!-- 时间线视觉 -->
+                    <div class="absolute left-0 top-1.5 w-3 h-3 rounded-full bg-slate-900 border-2 border-neon shadow-[0_0_10px_#10b981] z-10 group-hover/item:scale-125 transition-transform"></div>
+                    <div class="absolute left-[5px] top-4 bottom-[-30px] w-0.5 bg-gradient-to-b from-neon to-slate-800"></div>
+                    
+                    <div class="flex justify-between items-start mb-1">
+                        <h3 class="text-base font-bold text-white group-hover/item:text-neon transition-colors">北京四维图新</h3>
+                        <span class="text-xs font-mono text-neon bg-neon/10 border border-neon/20 px-2 py-0.5 rounded">22.07-至今</span>
                     </div>
-                    <div class="timeline-item relative">
-                        <h3 class="font-bold text-lg">字节跳动 · 增长产品实习 [cite: 17]</h3>
-                        <p class="text-[10px] opacity-50 mb-2">2021.07 - 2022.03 [cite: 71]</p>
-                        <p class="text-[11px] opacity-80">• 制定拉新策略，转化率提升15%，每天新增转化80余人 [cite: 22, 23]。</p>
+                    <p class="text-xs font-mono text-silver/80 mb-3">高级工艺工程师 • 数据挖掘与策略</p>
+                    
+                    <div class="space-y-2 text-sm text-slate-300 bg-slate-800/40 p-3 rounded-lg border border-slate-700/50 hover:bg-slate-800/60 transition-colors">
+                        <p class="flex items-start gap-2">
+                            <i data-lucide="target" class="w-4 h-4 text-neon mt-0.5 shrink-0"></i>
+                            <span>核心要素情报挖掘平均召回率达<span class="text-neon font-bold">93%+</span>，质量从81.3%提升至<span class="text-neon font-bold">97.9%</span>。</span>
+                        </p>
+                        <p class="flex items-start gap-2">
+                            <i data-lucide="layers" class="w-4 h-4 text-neon mt-0.5 shrink-0"></i>
+                            <span>搭建统一情报资源库，沉淀千万级(<span class="text-neon font-bold">5000w+</span>)要素管理策略，实现线上异常率为0。</span>
+                        </p>
+                        <p class="flex items-start gap-2">
+                            <i data-lucide="trending-up" class="w-4 h-4 text-neon mt-0.5 shrink-0"></i>
+                            <span>提取高置信场景自动更新母库，每年约节省<span class="text-neon font-bold">100万</span>人工作业成本。</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 经历 2 -->
+                <div class="relative pl-6 group/item mt-6">
+                    <div class="absolute left-0 top-1.5 w-3 h-3 rounded-full bg-slate-900 border-2 border-silver z-10 group-hover/item:border-neon transition-colors"></div>
+                    <div class="absolute left-[5px] top-4 bottom-[-10px] w-0.5 bg-slate-800"></div>
+                    
+                    <div class="flex justify-between items-start mb-1">
+                        <h3 class="text-base font-bold text-white group-hover/item:text-neon transition-colors">AI 大模型实践项目</h3>
+                        <span class="text-xs font-mono text-silver bg-slate-800 border border-slate-600 px-2 py-0.5 rounded">个人落地</span>
+                    </div>
+                    <p class="text-xs font-mono text-silver/80 mb-3">Agent 搭建 & LLM 场景应用</p>
+                    
+                    <div class="space-y-3">
+                        <div class="bg-slate-800/40 p-3 rounded-lg border border-slate-700/50">
+                            <h4 class="text-sm font-bold text-silver mb-1 flex items-center gap-2">
+                                智能简历系统 <span class="text-[10px] bg-slate-700 px-1.5 rounded text-neon">Dify+Gemini</span>
+                            </h4>
+                            <p class="text-xs text-slate-400 leading-relaxed">整合工作流、大模型能力与部署服务，搭建交互式AI简历，完成全链路实践。</p>
+                        </div>
+                        <div class="bg-slate-800/40 p-3 rounded-lg border border-slate-700/50">
+                            <h4 class="text-sm font-bold text-silver mb-1 flex items-center gap-2">
+                                结构化面试/风控 Agent <span class="text-[10px] bg-slate-700 px-1.5 rounded text-neon">Coze</span>
+                            </h4>
+                            <p class="text-xs text-slate-400 leading-relaxed">基于JD拆解及价值观等搭建定制化题库助手；设计风险规则覆盖多维合同审核。</p>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section class="w-1/2 flex flex-col gap-6">
-            <div class="glass-card p-6 flex-1 animate__animated animate__fadeInRight">
-                <h2 class="text-lg font-bold mb-4 italic">CORE_SKILLS [cite: 73]</h2>
-                <div class="grid grid-cols-2 gap-4 text-[11px] mb-8">
-                    <div class="p-3 bg-white/5 rounded">
-                        <p class="text-green mb-1">DATA & AI [cite: 4, 48]</p>
-                        SQL, Python, QGIS, CV基本原理 [cite: 4, 48, 49]
-                    </div>
-                    <div class="p-3 bg-white/5 rounded">
-                        <p class="text-green mb-1">TOOLS [cite: 4, 77]</p>
-                        Axure, XMind, Excel函数 [cite: 4, 77]
-                    </div>
+        <!-- ================= 栏目二：业务能力与技能 (30%宽度) ================= -->
+        <section class="flex-[1.1] flex flex-col bg-slate-900/50 backdrop-blur-xl rounded-xl border border-slate-700/50 hover:border-neon/40 transition-all shadow-2xl overflow-hidden group">
+            <div class="p-4 border-b border-slate-800 bg-gradient-to-r from-slate-800/80 to-transparent flex items-center justify-between">
+                <h2 class="text-lg font-bold text-silver flex items-center gap-2">
+                    <i data-lucide="zap" class="w-5 h-5 text-neon"></i> 核心能力矩阵
+                </h2>
+                <div class="flex gap-1">
+                    <div class="w-1.5 h-1.5 rounded-full bg-neon animate-pulse"></div>
+                    <div class="w-1.5 h-1.5 rounded-full bg-neon animate-pulse delay-75"></div>
+                    <div class="w-1.5 h-1.5 rounded-full bg-neon animate-pulse delay-150"></div>
                 </div>
-                <div class="p-4 border border-green/30 rounded bg-green/5">
-                    <p class="text-xs leading-relaxed text-green">
-                        具备4年数据产品及地图工艺经验，精通自动化提效与成本控制 [cite: 47]。
+            </div>
+            
+            <div class="p-6 flex-1 flex flex-col gap-6 overflow-y-auto scrollbar-hide">
+                <!-- 核心总结 -->
+                <div class="p-4 rounded-xl bg-neon/5 border border-neon/20 relative overflow-hidden">
+                    <div class="absolute right-0 top-0 w-16 h-16 bg-neon/10 rounded-bl-full"></div>
+                    <i data-lucide="quote" class="w-4 h-4 text-neon/50 mb-2"></i>
+                    <p class="text-sm text-silver leading-relaxed relative z-10">
+                        4年数据挖掘、策略优化经验。具备<span class="text-neon font-bold">强数据驱动思维</span>与业务抽象能力；掌握 <span class="text-neon font-bold">Coze/Dify</span> 工作流编排、大模型 Agent 搭建及提示词工程。
                     </p>
                 </div>
-            </div>
 
-            <div class="glass-card p-6 flex items-center gap-4 animate__animated animate__fadeInUp">
-                <div class="w-10 h-10 rounded-full bg-green/20 flex items-center justify-center animate-pulse">
-                    <span class="text-green text-xl">⚡</span>
+                <!-- 雷达/进度条 技能展示 -->
+                <div class="space-y-5 mt-2">
+                    <!-- 技能 1 -->
+                    <div>
+                        <div class="flex justify-between items-end mb-1">
+                            <span class="text-sm font-medium text-silver flex items-center gap-2"><i data-lucide="database" class="w-4 h-4"></i> 数据挖掘与流程设计</span>
+                            <span class="text-xs font-mono text-neon">95%</span>
+                        </div>
+                        <div class="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-emerald-700 to-neon w-[95%] shadow-[0_0_10px_#10b981] relative">
+                                <div class="absolute inset-0 bg-[linear-gradient(90deg,transparent_0%,rgba(255,255,255,0.4)_50%,transparent_100%)] animate-[scan_2s_linear_infinite] w-[50%]"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 技能 2 -->
+                    <div>
+                        <div class="flex justify-between items-end mb-1">
+                            <span class="text-sm font-medium text-silver flex items-center gap-2"><i data-lucide="bot" class="w-4 h-4"></i> AI大模型 Agent / 工作流</span>
+                            <span class="text-xs font-mono text-neon">90%</span>
+                        </div>
+                        <div class="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-emerald-700 to-neon w-[90%]"></div>
+                        </div>
+                    </div>
+                    <!-- 技能 3 -->
+                    <div>
+                        <div class="flex justify-between items-end mb-1">
+                            <span class="text-sm font-medium text-silver flex items-center gap-2"><i data-lucide="bar-chart" class="w-4 h-4"></i> 数据分析 (SQL/Python/QGIS)</span>
+                            <span class="text-xs font-mono text-neon">85%</span>
+                        </div>
+                        <div class="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-slate-600 to-silver w-[85%]"></div>
+                        </div>
+                    </div>
+                    <!-- 技能 4 -->
+                    <div>
+                        <div class="flex justify-between items-end mb-1">
+                            <span class="text-sm font-medium text-silver flex items-center gap-2"><i data-lucide="workflow" class="w-4 h-4"></i> 策略拆解与跨团队协同</span>
+                            <span class="text-xs font-mono text-neon">88%</span>
+                        </div>
+                        <div class="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-slate-600 to-silver w-[88%]"></div>
+                        </div>
+                    </div>
                 </div>
-                <div class="text-[11px]">
-                    <p class="font-bold text-green">右下角 AI 助手已就绪</p>
-                    <p class="opacity-60">如果未出现气泡，请尝试使用 Live Server 插件或上传至 GitHub Pages。</p>
+
+                <!-- 标签云 -->
+                <div class="mt-auto">
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 bg-slate-800 border border-slate-600 text-silver rounded hover:border-neon hover:text-neon transition-colors cursor-default text-[11px] font-mono">SD地图识别</span>
+                        <span class="px-2.5 py-1 bg-neon/10 border border-neon/40 text-neon rounded hover:bg-neon/20 transition-colors cursor-default text-[11px] font-mono shadow-[0_0_5px_rgba(16,185,129,0.2)]">提示词工程</span>
+                        <span class="px-2.5 py-1 bg-slate-800 border border-slate-600 text-silver rounded hover:border-neon hover:text-neon transition-colors cursor-default text-[11px] font-mono">数据质量监控</span>
+                        <span class="px-2.5 py-1 bg-neon/10 border border-neon/40 text-neon rounded hover:bg-neon/20 transition-colors cursor-default text-[11px] font-mono shadow-[0_0_5px_rgba(16,185,129,0.2)]">指标体系搭建</span>
+                        <span class="px-2.5 py-1 bg-slate-800 border border-slate-600 text-silver rounded hover:border-neon hover:text-neon transition-colors cursor-default text-[11px] font-mono">自动化挖掘</span>
+                        <span class="px-2.5 py-1 bg-slate-800 border border-slate-600 text-silver rounded hover:border-neon hover:text-neon transition-colors cursor-default text-[11px] font-mono">A/B Test思维</span>
+                    </div>
                 </div>
             </div>
         </section>
+
+        <!-- ================= 栏目三：AI 对话控制台 (40%宽度) ================= -->
+        <section class="flex-[1.8] relative bg-slate-900/60 backdrop-blur-2xl rounded-xl border border-neon/30 shadow-[0_0_30px_rgba(16,185,129,0.1)] flex flex-col overflow-hidden">
+            
+            <!-- 赛博朋克控制台顶部 -->
+            <div class="h-10 bg-slate-950 border-b border-neon/30 flex items-center justify-between px-4">
+                <div class="flex gap-2">
+                    <div class="w-3 h-3 rounded-full bg-red-500/80"></div>
+                    <div class="w-3 h-3 rounded-full bg-yellow-500/80"></div>
+                    <div class="w-3 h-3 rounded-full bg-neon shadow-[0_0_8px_#10b981]"></div>
+                </div>
+                <div class="text-xs font-mono text-neon tracking-widest text-glow">TERMINAL // DIFY.AI.AGENT</div>
+                <div class="flex items-center gap-2">
+                    <i data-lucide="wifi" class="w-3 h-3 text-neon"></i>
+                    <span class="text-[10px] text-silver font-mono">CONNECTED</span>
+                </div>
+            </div>
+
+            <!-- 控制台核心引导区 (当用户未打开聊天窗时的视觉填补) -->
+            <div class="flex-1 flex flex-col items-center justify-center p-8 relative z-0">
+                <!-- 全息动画圆环 -->
+                <div class="relative w-40 h-40 flex items-center justify-center mb-8 animate-float">
+                    <div class="absolute inset-0 border-2 border-dashed border-neon/30 rounded-full animate-[spin_10s_linear_infinite]"></div>
+                    <div class="absolute inset-2 border border-silver/20 rounded-full animate-[spin_15s_linear_infinite_reverse]"></div>
+                    <div class="absolute inset-6 bg-neon/10 rounded-full blur-md animate-pulse"></div>
+                    <i data-lucide="bot" class="w-16 h-16 text-neon relative z-10 text-glow"></i>
+                </div>
+
+                <h2 class="text-2xl font-bold text-white mb-3">AI 分身已就绪</h2>
+                
+                <div class="text-center space-y-2 mb-10">
+                    <p class="text-sm text-silver/80 font-mono">INITIALIZING INTERACTIVE RESUME...</p>
+                    <p class="text-sm text-silver/80">我是白丽娟的专属 AI 面试助手。</p>
+                    <p class="text-sm text-silver/80">你可以向我提问关于<span class="text-neon font-bold">数据挖掘项目细节</span>或<span class="text-neon font-bold">业务策略</span>。</p>
+                </div>
+
+                <!-- 箭头指向右下角气泡 -->
+                <div class="absolute bottom-16 right-20 flex flex-col items-end gap-2 opacity-80">
+                    <span class="text-xs font-mono text-neon text-glow whitespace-nowrap">CLICK HERE TO CHAT</span>
+                    <i data-lucide="corner-right-down" class="w-6 h-6 text-neon animate-bounce"></i>
+                </div>
+            </div>
+            
+            <!-- 底部代码滚动装饰 -->
+            <div class="h-8 bg-slate-950 border-t border-neon/20 px-4 flex items-center overflow-hidden">
+                <div class="text-[10px] font-mono text-neon/60 whitespace-nowrap animate-[typing_5s_steps(40,end)_infinite]">
+                    > System.start(); // Loading resume blocks... > Modules [Data, AI, Strategy] loaded successfully. _
+                </div>
+            </div>
+
+        </section>
+
     </main>
 
+    <!-- 初始化 Lucide 图标 -->
+    <script>
+        lucide.createIcons();
+    </script>
+
+    <!-- ==========================================
+         嵌入用户提供的 Dify 代码 
+         ========================================== -->
     <script>
         window.difyChatbotConfig = {
             token: 'H6X5fMJbigcTLzwB',
-            baseUrl: 'https://udify.app'
+            inputs: {
+                // key is the variable name
+            },
+            systemVariables: {
+                // user_id: 'YOU CAN DEFINE USER ID HERE',
+                // conversation_id: 'YOU CAN DEFINE CONVERSATION ID HERE',
+            },
+            userVariables: {
+                // avatar_url: 'YOU CAN DEFINE USER AVATAR URL HERE',
+                // name: 'YOU CAN DEFINE USER NAME HERE',
+            },
         }
     </script>
     <script
@@ -115,5 +379,7 @@
         id="H6X5fMJbigcTLzwB"
         defer>
     </script>
-    </body>
+    <!-- ========================================== -->
+
+</body>
 </html>
